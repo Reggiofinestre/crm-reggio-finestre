@@ -1,6 +1,8 @@
 // Paracadute dell'app installata: se dopo un aggiornamento l'app non parte (file vecchi in memoria,
 // errore all'avvio, accesso bloccato) mostra un tasto che pulisce la memoria dell'app e la ricarica.
 (function () {
+  // iframe nascosto del rinnovo dell'accesso Microsoft: nessun controllo, la pagina resta ferma
+  try { if (window.self !== window.top) return } catch (e) { return }
   var mostrato = false
   function ripara() {
     var fatto = function () { location.replace(location.pathname + '?r=' + Date.now()) }
