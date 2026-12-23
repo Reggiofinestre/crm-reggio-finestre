@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Richiesta di assistenza · Reggio Finestre</title>
+<meta name="description" content="Modulo per richiedere assistenza post-vendita a Reggio Finestre: infissi, porte, tapparelle, zanzariere, persiane, inferriate." />
+<meta name="theme-color" content="#111111" />
+<meta name="robots" content="noindex" />
+<link rel="icon" href="icona-192.png" />
+<link rel="apple-touch-icon" href="icona-192.png" />
+<meta property="og:title" content="Assistenza clienti · Reggio Finestre" />
+<meta property="og:description" content="Compili il modulo e alleghi 2 o 3 foto: la ricontattiamo noi." />
+<meta property="og:image" content="logo-assistenza.jpg" />
+<style>
+  :root { --nero:#111; --argento:#8a8f98; --sfondo:#eef0f3; --bordo:#d5d9df; --testo:#1c1f24; --tenue:#5d636d; --accento:#1f2937; --ok:#0f7a43; --errore:#b42318; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin:0; background:var(--sfondo); color:var(--testo); font:17px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  header { background:var(--nero); text-align:center; }
+  header img { display:block; width:100%; height:auto; max-width:620px; margin:0 auto; }
+  .titolo { background:linear-gradient(#f7f8fa,#e9ecf0); text-align:center; padding:18px 16px 14px; border-bottom:1px solid var(--bordo); }
+  .titolo h1 { margin:0; font:600 26px/1.15 Georgia, "Times New Roman", serif; letter-spacing:.14em; text-transform:uppercase; }
+  .titolo p { margin:6px 0 0; color:var(--tenue); font-size:14px; }
+  main { max-width:720px; margin:0 auto; padding:16px 14px 120px; }
+  .intro { background:#fff; border-radius:14px; padding:14px 16px; border:1px solid var(--bordo); font-size:15.5px; }
+  section.blocco { background:#fff; border-radius:14px; padding:16px; margin-top:14px; border:1px solid var(--bordo); }
+  section.blocco h2 { margin:0 0 12px; font-size:18px; display:flex; gap:10px; align-items:center; }
+  section.blocco h2 span.n { flex:none; width:28px; height:28px; border-radius:50%; background:var(--nero); color:#fff; font-size:15px; display:inline-flex; align-items:center; justify-content:center; }
+  label.campo { display:block; margin:10px 0 4px; font-weight:600; font-size:15px; }
+  label.campo i { font-style:normal; color:var(--errore); }
+  label.campo small { font-weight:400; color:var(--tenue); }
+  input[type=text], input[type=tel], input[type=email], input[type=number], select, textarea { width:100%; font:inherit; padding:12px 13px; border:1.5px solid var(--bordo); border-radius:10px; background:#fbfbfc; color:inherit; }
+  input:focus, select:focus, textarea:focus { outline:none; border-color:var(--accento); background:#fff; }
+  .riga { display:grid; grid-template-columns:1fr 1fr; gap:0 12px; }
+  @media (max-width:520px) { .riga { grid-template-columns:1fr; } }
+  .scelte { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  @media (max-width:420px) { .scelte { grid-template-columns:1fr; } }
+  .scelte label, .pillole label { display:flex; gap:10px; align-items:center; padding:11px 12px; border:1.5px solid var(--bordo); border-radius:10px; background:#fbfbfc; font-size:15.5px; cursor:pointer; }
+  .scelte input, .pillole input { width:20px; height:20px; flex:none; accent-color:var(--nero); }
+  .scelte label:has(input:checked), .pillole label:has(input:checked) { border-color:var(--nero); background:#f1f2f4; font-weight:600; }
+  .pillole { display:flex; flex-wrap:wrap; gap:8px; }
+  .pillole label { padding:9px 12px; }
+  .nascosto { display:none !important; }
+  .foto-slot { display:flex; gap:12px; align-items:center; padding:12px; border:1.5px dashed var(--bordo); border-radius:12px; margin-top:10px; background:#fbfbfc; }
+  .foto-slot .anteprima { flex:none; width:76px; height:76px; border-radius:10px; background:#e4e7eb center/cover no-repeat; display:flex; align-items:center; justify-content:center; color:var(--argento); font-size:28px; font-weight:700; }
+  .foto-slot .testo { flex:1; min-width:0; }
+  .foto-slot .testo b { display:block; }
+  .foto-slot .testo span { color:var(--tenue); font-size:14px; }
+  .bottone { display:inline-flex; align-items:center; justify-content:center; gap:8px; font:inherit; font-weight:600; border-radius:10px; border:1.5px solid var(--nero); background:#fff; color:var(--nero); padding:10px 14px; cursor:pointer; text-decoration:none; }
+  .bottone.pieno { background:var(--nero); color:#fff; }
+  .bottone.piccolo { padding:7px 11px; font-size:14px; }
+  .bottone:disabled { opacity:.55; cursor:default; }
+  .extra { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .extra .file { display:flex; align-items:center; gap:8px; padding:6px 8px 6px 6px; background:#f1f2f4; border-radius:10px; font-size:14px; }
+  .extra .file img { width:40px; height:40px; object-fit:cover; border-radius:6px; }
+  .extra .file button { border:0; background:none; font-size:18px; color:var(--errore); cursor:pointer; }
+  .nota { font-size:14px; color:var(--tenue); margin:8px 0 0; }
+  .consigli { font-size:14.5px; color:var(--tenue); background:#f6f7f9; border-radius:10px; padding:10px 12px; margin-top:12px; }
+  .consigli summary { cursor:pointer; color:var(--testo); font-weight:600; }
+  .consigli dl { margin:8px 0 0; } .consigli dt { font-weight:600; color:var(--testo); margin-top:6px; } .consigli dd { margin:0; }
+  .privacy { display:flex; gap:10px; align-items:flex-start; font-size:14.5px; margin-top:6px; }
+  .privacy input { width:22px; height:22px; flex:none; accent-color:var(--nero); margin-top:2px; }
+  .invio { position:fixed; left:0; right:0; bottom:0; background:rgba(255,255,255,.96); border-top:1px solid var(--bordo); padding:10px 14px calc(10px + env(safe-area-inset-bottom)); backdrop-filter:blur(6px); }
+  .invio .dentro { max-width:720px; margin:0 auto; }
+  .invio button { width:100%; font-size:18px; padding:14px; }
+  .errore { color:var(--errore); font-size:14px; margin:6px 0 0; }
+  .campo-errato { border-color:var(--errore) !important; background:#fff6f5 !important; }
+  .avviso-alto { background:#fff6f5; color:var(--errore); border:1px solid #f3c9c4; border-radius:10px; padding:10px 12px; margin-top:12px; font-size:15px; }
+  .barra { height:8px; background:#e4e7eb; border-radius:8px; overflow:hidden; margin-top:10px; }
+  .barra div { height:100%; width:0; background:var(--nero); transition:width .3s; }
+  .fatto { text-align:center; background:#fff; border-radius:14px; border:1px solid var(--bordo); padding:28px 18px; margin-top:16px; }
+  .fatto .spunta { width:64px; height:64px; border-radius:50%; background:var(--ok); color:#fff; font-size:36px; line-height:64px; margin:0 auto 10px; }
+  .fatto .codice { display:inline-block; font:700 22px/1 ui-monospace, Menlo, Consolas, monospace; letter-spacing:.06em; background:#f1f2f4; padding:10px 14px; border-radius:10px; margin:6px 0 12px; }
+  .hp { position:absolute; left:-5000px; width:1px; height:1px; overflow:hidden; }
+  footer { text-align:center; color:var(--tenue); font-size:13px; padding:18px 14px 0; }
+  footer a { color:inherit; }
+</style>
+</head>
+<body>
+<header><img src="banda.jpg" alt="Reggio Finestre" width="1080" height="216" /></header>
+<div class="titolo">
+  <h1>Assistenza clienti</h1>
+  <p>Infissi · porte · tapparelle · zanzariere · persiane · inferriate</p>
+</div>
+
+<main>
+  <div id="chiuso" class="avviso-alto nascosto"></div>
+
+  <form id="modulo" novalidate autocomplete="on">
+    <div class="intro">
+      Gentile cliente, compili questo modulo e alleghi <b>2 o 3 foto</b> del problema: così capiamo subito di che intervento ha bisogno,
+      prepariamo il materiale e, quando serve, risolviamo con un unico intervento. <b>La ricontatteremo noi</b> per fissare l'appuntamento.
+    </div>
+
+    <section class="blocco">
+      <h2><span class="n">1</span>I suoi dati</h2>
+      <div class="riga">
+        <div><label class="campo" for="nome">Nome <i>*</i></label><input id="nome" name="nome" type="text" autocomplete="given-name" required /></div>
+        <div><label class="campo" for="cognome">Cognome <i>*</i></label><input id="cognome" name="cognome" type="text" autocomplete="family-name" required /></div>
+      </div>
+      <div class="riga">
+        <div><label class="campo" for="telefono">Telefono (cellulare) <i>*</i></label><input id="telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required /></div>
+        <div><label class="campo" for="email">E-mail <i>*</i></label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required /></div>
+      </div>
+      <label class="campo" for="via">Indirizzo dove si trova il prodotto (via e numero) <i>*</i></label>
+      <input id="via" name="via" type="text" autocomplete="street-address" required />
+      <div class="riga">
+        <div><label class="campo" for="citta">Comune <i>*</i></label><input id="citta" name="citta" type="text" autocomplete="address-level2" required /></div>
+        <div><label class="campo" for="cap">CAP</label><input id="cap" name="cap" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" /></div>
+      </div>
+      <div class="riga">
+        <div><label class="campo" for="annoAcquisto">Anno di acquisto <small>(anche indicativo)</small></label><input id="annoAcquisto" name="annoAcquisto" type="text" inputmode="numeric" maxlength="9" placeholder="es. 2021" /></div>
+        <div><label class="campo" for="pianoStanza">Piano e stanza</label><input id="pianoStanza" name="pianoStanza" type="text" placeholder="es. 1° piano, camera" /></div>
+      </div>
+      <label class="campo" for="intestatario">Il contratto era intestato a un'altra persona? <small>(facoltativo)</small></label>
+      <input id="intestatario" name="intestatario" type="text" placeholder="Nome e cognome dell'intestatario" />
+    </section>
+
+    <section class="blocco">
+      <h2><span class="n">2</span>Su quale prodotto serve assistenza? <i style="color:var(--errore);font-style:normal">*</i></h2>
+      <div class="scelte" id="prodotti">
+        <label><input type="checkbox" name="prodotti" value="Finestra / portafinestra" />Finestra / portafinestra</label>
+        <label><input type="checkbox" name="prodotti" value="Alzante scorrevole / scorrevole" />Alzante scorrevole / scorrevole</label>
+        <label><input type="checkbox" name="prodotti" value="Portoncino / porta d'ingresso" />Portoncino / porta d'ingresso</label>
+        <label><input type="checkbox" name="prodotti" value="Porta interna" />Porta interna</label>
+        <label><input type="checkbox" name="prodotti" value="Tapparella / avvolgibile" />Tapparella / avvolgibile</label>
+        <label><input type="checkbox" name="prodotti" value="Zanzariera" />Zanzariera</label>
+        <label><input type="checkbox" name="prodotti" value="Persiana / scuro" />Persiana / scuro</label>
+        <label><input type="checkbox" name="prodotti" value="Inferriata / grata" />Inferriata / grata</label>
+        <label><input type="checkbox" name="prodotti" value="Tenda da sole" />Tenda da sole</label>
+        <label><input type="checkbox" name="prodotti" value="Altro" id="prodottoAltroCheck" />Altro</label>
+      </div>
+      <input id="prodottoAltro" name="prodottoAltro" type="text" class="nascosto" placeholder="Quale prodotto?" style="margin-top:8px" />
+      <div class="riga">
+        <div><label class="campo" for="pezzi">Quanti pezzi sono interessati?</label><input id="pezzi" name="pezzi" type="number" min="1" max="99" inputmode="numeric" placeholder="1" /></div>
+        <div>
+          <label class="campo" for="materiale">Materiale</label>
+          <select id="materiale" name="materiale"><option value="">Scelga…</option><option>PVC</option><option>Alluminio</option><option>Legno</option><option>Legno-alluminio</option><option>Non so</option></select>
+        </div>
+      </div>
+    </section>
+
+    <section class="blocco">
+      <h2><span class="n">3</span>Che problema riscontra? <i style="color:var(--errore);font-style:normal">*</i></h2>
+      <div class="scelte" id="problemi">
+        <label><input type="checkbox" name="problemi" value="Non si apre / non si chiude bene" />Non si apre / non si chiude bene</label>
+        <label><input type="checkbox" name="problemi" value="Maniglia rotta, dura o allentata" />Maniglia rotta, dura o allentata</label>
+        <label><input type="checkbox" name="problemi" value="Entra acqua o aria / spifferi" />Entra acqua o aria / spifferi</label>
+        <label><input type="checkbox" name="problemi" value="Condensa o vetro appannato all'interno" />Condensa o vetro appannato all'interno</label>
+        <label><input type="checkbox" name="problemi" value="Vetro rotto o scheggiato" />Vetro rotto o scheggiato</label>
+        <label><input type="checkbox" name="problemi" value="Guarnizione staccata o rovinata" />Guarnizione staccata o rovinata</label>
+        <label><input type="checkbox" name="problemi" value="Tapparella bloccata o storta" />Tapparella bloccata o storta</label>
+        <label><input type="checkbox" name="problemi" value="Cinghia / corda rotta o sfilacciata" />Cinghia / corda rotta o sfilacciata</label>
+        <label><input type="checkbox" name="problemi" value="Motore o telecomando non funziona" />Motore o telecomando non funziona</label>
+        <label><input type="checkbox" name="problemi" value="Lamelle rotte o fuori sede" />Lamelle rotte o fuori sede</label>
+        <label><input type="checkbox" name="problemi" value="Zanzariera strappata o fuori guida" />Zanzariera strappata o fuori guida</label>
+        <label><input type="checkbox" name="problemi" value="Zanzariera non si riavvolge" />Zanzariera non si riavvolge</label>
+        <label><input type="checkbox" name="problemi" value="Rumori o cigolii" />Rumori o cigolii</label>
+        <label><input type="checkbox" name="problemi" value="Danno estetico (graffi, ammaccature)" />Danno estetico (graffi, ammaccature)</label>
+        <label><input type="checkbox" name="problemi" value="Serratura / cilindro difettoso" />Serratura / cilindro difettoso</label>
+        <label><input type="checkbox" name="problemi" value="Altro" />Altro (lo descriva sotto)</label>
+      </div>
+      <label class="campo">Da quando si presenta il problema?</label>
+      <div class="pillole" id="daQuando">
+        <label><input type="radio" name="daQuando" value="Da qualche giorno" />Giorni</label>
+        <label><input type="radio" name="daQuando" value="Da qualche settimana" />Settimane</label>
+        <label><input type="radio" name="daQuando" value="Da mesi" />Mesi</label>
+        <label><input type="radio" name="daQuando" value="Subito dopo il montaggio" />Subito dopo il montaggio</label>
+      </div>
+      <label class="campo" for="descrizione">Descriva brevemente il problema <i>*</i> <small>(cosa succede, quando succede, se è peggiorato)</small></label>
+      <textarea id="descrizione" name="descrizione" rows="4" maxlength="2000" required></textarea>
+      <label class="campo">Il problema impedisce di chiudere casa o è pericoloso?</label>
+      <div class="pillole">
+        <label><input type="radio" name="urgente" value="no" checked />No</label>
+        <label><input type="radio" name="urgente" value="si" />Sì, non riesco a chiudere / è pericoloso</label>
+      </div>
+    </section>
+
+    <section class="blocco">
+      <h2><span class="n">4</span>Le foto (2 o 3 bastano) <i style="color:var(--errore);font-style:normal">*</i></h2>
+      <div class="foto-slot" data-slot="1">
+        <div class="anteprima">1</div>
+        <div class="testo"><b>Vista d'insieme</b><span>Il prodotto intero, inquadrato da un po' lontano.</span></div>
+        <button type="button" class="bottone piccolo">Scatta</button>
+        <input type="file" accept="image/*" class="nascosto" />
+      </div>
+      <div class="foto-slot" data-slot="2">
+        <div class="anteprima">2</div>
+        <div class="testo"><b>Il problema da vicino</b><span>Maniglia, angolo da cui entra acqua, cinghia, rete strappata, vetro…</span></div>
+        <button type="button" class="bottone piccolo">Scatta</button>
+        <input type="file" accept="image/*" class="nascosto" />
+      </div>
+      <div class="foto-slot" data-slot="3">
+        <div class="anteprima">3</div>
+        <div class="testo"><b>Etichetta o marchio</b><span>Se c'è: l'adesivo sul telaio, di solito a finestra aperta sul lato cerniere. Facoltativa.</span></div>
+        <button type="button" class="bottone piccolo">Scatta</button>
+        <input type="file" accept="image/*" class="nascosto" />
+      </div>
+      <p class="nota">Se il problema riguarda un movimento (non chiude, si blocca, fa rumore, la tapparella scende storta) è molto utile anche un <b>breve video di 10–15 secondi</b>.</p>
+      <div class="extra" id="extra"></div>
+      <div style="margin-top:8px"><button type="button" class="bottone piccolo" id="aggiungi">+ Altre foto o un video</button><input id="altriFile" type="file" accept="image/*,video/*" multiple class="nascosto" /></div>
+      <details class="consigli">
+        <summary>Cosa fotografare in base al prodotto</summary>
+        <dl>
+          <dt>Finestre e porte</dt><dd>Anta aperta e chiusa, la maniglia, gli angoli del telaio, eventuali tracce d'acqua o muffa sul davanzale o sul muro.</dd>
+          <dt>Tapparelle</dt><dd>La tapparella vista da dentro e da fuori, il punto dove si blocca o si storce, la cinghia o il comando (pulsante / telecomando).</dd>
+          <dt>Zanzariere</dt><dd>La zanzariera intera, il punto strappato o uscito dalla guida, il cassonetto o la barra di aggancio.</dd>
+          <dt>Persiane e scuri</dt><dd>La persiana intera, cerniere e cardini, il fermo o la chiusura.</dd>
+          <dt>Vetri</dt><dd>Il vetro intero e il dettaglio della rottura o della condensa tra i due vetri.</dd>
+        </dl>
+        <p style="margin:8px 0 0">Scatti con buona luce e non in controluce, tenga il telefono fermo, non smonti nulla e non apra cassonetti o motori per fare le foto.</p>
+      </details>
+    </section>
+
+    <section class="blocco">
+      <h2><span class="n">5</span>Quando preferisce essere ricontattato?</h2>
+      <div class="pillole">
+        <label><input type="radio" name="contatto" value="Indifferente" checked />Indifferente</label>
+        <label><input type="radio" name="contatto" value="Mattina" />Mattina</label>
+        <label><input type="radio" name="contatto" value="Pomeriggio" />Pomeriggio</label>
+      </div>
+      <label class="campo" for="disponibilita">Note sulla disponibilità per l'intervento <small>(facoltativo)</small></label>
+      <input id="disponibilita" name="disponibilita" type="text" placeholder="es. sempre dopo le 15, il sabato mattina…" />
+      <div class="hp" aria-hidden="true"><label for="sito">Lasciare vuoto</label><input id="sito" name="sito" type="text" tabindex="-1" autocomplete="off" /></div>
+      <label class="privacy"><input type="checkbox" id="privacy" name="privacy" required />
+        <span>Acconsento all'uso dei miei dati da parte di Reggio Finestre solo per gestire questa richiesta di assistenza. <i style="color:var(--errore);font-style:normal">*</i></span></label>
+      <p class="nota">Valuteremo la richiesta e la ricontatteremo telefonicamente <span id="tempi">nel più breve tempo possibile</span>, dandole tutti i dettagli e fissando l'eventuale appuntamento. Prima di intervenire le diremo se l'intervento rientra in garanzia oppure se ha un costo.</p>
+    </section>
+    <p id="erroreGenerale" class="errore" style="text-align:center"></p>
+  </form>
+
+  <div id="fatto" class="fatto nascosto">
+    <div class="spunta">✓</div>
+    <h2 style="margin:0 0 6px">Richiesta inviata</h2>
+    <p style="margin:0">Il numero della sua richiesta è</p>
+    <div class="codice" id="codice"></div>
+    <p style="margin:0">La ricontatteremo telefonicamente <span class="tempi2">nel più breve tempo possibile</span>.<br />Non serve chiamare né inviare di nuovo la richiesta.</p>
+    <p class="nota" id="notaEmail"></p>
+  </div>
+
+  <footer>
+    Reggio Finestre · Sedi di Scandiano e Reggio Emilia<br />
+    Assistenza: WhatsApp <a id="linkWa" href="https://wa.me/393534373365">353 43 73 365</a> · <a id="linkMail" href="mailto:assistenza-reggiofinestre@gmail.com">assistenza-reggiofinestre@gmail.com</a>
+  </footer>
+</main>
+
+<div class="invio" id="barraInvio">
+  <div class="dentro">
+    <div id="avanzamento" class="nascosto"><div class="barra"><div id="barra"></div></div><p class="nota" id="statoInvio" style="text-align:center;margin:6px 0 8px"></p></div>
+    <button type="button" class="bottone pieno" id="invia">Invia la richiesta</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict'
+  var CFG = { url: '', attivo: true, tempi: '', messaggioChiuso: '' }
+  var MAX_VIDEO = 25 * 1024 * 1024
+  var MAX_FILE = 8
+  var foto = { 1: null, 2: null, 3: null } // { blob, nome, tipo, url }
+  var extra = []
+  var $ = function (id) { return document.getElementById(id) }
+  var params = new URLSearchParams(location.search)
+  var origine = (params.get('da') || params.get('utm_source') || 'link').slice(0, 30)
+
+  fetch('config.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {} }).catch(function () { return {} }).then(function (c) {
+    for (var k in c) CFG[k] = c[k]
+    if (CFG.tempi) { $('tempi').textContent = CFG.tempi; document.querySelector('.tempi2').textContent = CFG.tempi }
+    if (CFG.attivo === false || !CFG.url) {
+      var box = $('chiuso')
+      box.textContent = CFG.messaggioChiuso || 'Il modulo online non è ancora attivo. Per l\'assistenza ci scriva su WhatsApp al 353 43 73 365.'
+      box.classList.remove('nascosto')
+    }
+  })
+
+  // ── campo "Altro" del prodotto ──
+  $('prodottoAltroCheck').addEventListener('change', function (e) { $('prodottoAltro').classList.toggle('nascosto', !e.target.checked) })
+
+  // ── foto: compressione nel telefono (lato lungo 1600 px) ──
+  function comprimi(file) {
+    return new Promise(function (ok) {
+      if (!/^image\//.test(file.type) || /gif|svg/.test(file.type)) return ok(file)
+      var url = URL.createObjectURL(file)
+      var img = new Image()
+      img.onload = function () {
+        var k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight))
+        var cv = document.createElement('canvas')
+        cv.width = Math.round(img.naturalWidth * k); cv.height = Math.round(img.naturalHeight * k)
+        cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height)
+        URL.revokeObjectURL(url)
+        cv.toBlob(function (b) { ok(b && b.size < file.size ? b : file) }, 'image/jpeg', 0.82)
+      }
+      img.onerror = function () { URL.revokeObjectURL(url); ok(file) } // formato non leggibile dal browser (es. HEIC): si invia com'è
+      img.src = url
+    })
+  }
+  function nomeFile(base, blob, orig) {
+    var est = blob.type === 'image/jpeg' ? '.jpg' : ((orig && orig.match(/\.[a-z0-9]{2,5}$/i)) || [''])[0]
+    return base + est
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.foto-slot'), function (slot) {
+    var n = slot.getAttribute('data-slot')
+    var input = slot.querySelector('input')
+    var btn = slot.querySelector('button')
+    var prev = slot.querySelector('.anteprima')
+    var titolo = slot.querySelector('b').textContent
+    btn.addEventListener('click', function () { input.click() })
+    prev.addEventListener('click', function () { input.click() })
+    input.addEventListener('change', function () {
+      var f = input.files && input.files[0]
+      input.value = ''
+      if (!f) return
+      comprimi(f).then(function (b) {
+        if (foto[n] && foto[n].url) URL.revokeObjectURL(foto[n].url)
+        var u = URL.createObjectURL(b)
+        foto[n] = { blob: b, nome: nomeFile('Foto ' + n + ' - ' + titolo, b, f.name), url: u }
+        prev.style.backgroundImage = 'url(' + u + ')'
+        prev.textContent = ''
+        btn.textContent = 'Cambia'
+        slot.style.borderColor = 'var(--ok)'
+        slot.style.borderStyle = 'solid'
+      })
+    })
+  })
+  $('aggiungi').addEventListener('click', function () { $('altriFile').click() })
+  $('altriFile').addEventListener('change', function (e) {
+    var files = Array.prototype.slice.call(e.target.files || [])
+    e.target.value = ''
+    files.forEach(function (f) {
+      if (/^video\//.test(f.type) && f.size > MAX_VIDEO) { alert('Il video "' + f.name + '" è troppo pesante (massimo 25 MB). Registri un video più corto, di 10–15 secondi.'); return }
+      comprimi(f).then(function (b) {
+        if (extra.length + contaFoto() >= MAX_FILE) { alert('Può allegare al massimo ' + MAX_FILE + ' file.'); return }
+        var video = /^video\//.test(b.type || f.type)
+        extra.push({ blob: b, nome: nomeFile((video ? 'Video ' : 'Foto extra ') + (extra.length + 1), b, f.name), video: video, url: video ? '' : URL.createObjectURL(b) })
+        disegnaExtra()
+      })
+    })
+  })
+  function contaFoto() { return [1, 2, 3].filter(function (n) { return foto[n] }).length }
+  function disegnaExtra() {
+    var box = $('extra'); box.innerHTML = ''
+    extra.forEach(function (x, i) {
+      var d = document.createElement('div'); d.className = 'file'
+      if (x.url) { var im = document.createElement('img'); im.src = x.url; im.alt = ''; d.appendChild(im) } else { var s = document.createElement('span'); s.textContent = '🎬'; d.appendChild(s) }
+      var t = document.createElement('span'); t.textContent = x.video ? 'Video (' + Math.round(x.blob.size / 1048576 * 10) / 10 + ' MB)' : 'Foto'; d.appendChild(t)
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = '×'; b.setAttribute('aria-label', 'Togli')
+      b.addEventListener('click', function () { extra.splice(i, 1); disegnaExtra() }); d.appendChild(b)
+      box.appendChild(d)
+    })
+  }
+
+  // ── controllo e invio ──
+  function val(id) { return String(($(id) || {}).value || '').trim() }
+  function spunte(nome) { return Array.prototype.map.call(document.querySelectorAll('input[name="' + nome + '"]:checked'), function (i) { return i.value }) }
+  function segna(el, errato) { if (el) el.classList.toggle('campo-errato', !!errato) }
+  function controlla() {
+    var primo = null
+    var errori = []
+    function richiedi(id, ok, msg) { var el = $(id); segna(el, !ok); if (!ok) { errori.push(msg); primo = primo || el } }
+    richiedi('nome', val('nome').length > 1, 'il nome')
+    richiedi('cognome', val('cognome').length > 1, 'il cognome')
+    var tel = val('telefono').replace(/[^\d+]/g, '')
+    richiedi('telefono', tel.replace(/^\+?39/, '').length >= 8, 'un telefono valido')
+    richiedi('email', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('email')), 'un\'e-mail valida')
+    richiedi('via', val('via').length > 3, 'l\'indirizzo')
+    richiedi('citta', val('citta').length > 1, 'il comune')
+    var p = spunte('prodotti'); segna($('prodotti'), !p.length); if (!p.length) { errori.push('il prodotto'); primo = primo || $('prodotti') }
+    var q = spunte('problemi'); segna($('problemi'), !q.length); if (!q.length) { errori.push('il problema'); primo = primo || $('problemi') }
+    richiedi('descrizione', val('descrizione').length >= 5, 'la descrizione del problema')
+    var nf = contaFoto() + extra.length
+    if (nf < 1) { errori.push('almeno una foto'); primo = primo || document.querySelector('.foto-slot') }
+    Array.prototype.forEach.call(document.querySelectorAll('.foto-slot'), function (s, i) { if (i < 2) s.classList.toggle('campo-errato', nf < 1) })
+    if (!$('privacy').checked) { errori.push('il consenso al trattamento dei dati'); primo = primo || $('privacy') }
+    $('erroreGenerale').textContent = errori.length ? 'Manca ' + errori.join(', ') + '.' : ''
+    if (primo) primo.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    return !errori.length
+  }
+
+  function post(corpo) {
+    // text/plain: niente richiesta preliminare CORS verso Google Apps Script
+    return fetch(CFG.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(corpo), redirect: 'follow' })
+      .then(function (r) { return r.json() })
+      .then(function (j) { if (!j || !j.ok) throw new Error((j && j.errore) || 'Invio non riuscito'); return j })
+  }
+  function base64(blob) {
+    return new Promise(function (ok, ko) { var r = new FileReader(); r.onload = function () { ok(String(r.result).split(',')[1] || '') }; r.onerror = function () { ko(r.error) }; r.readAsDataURL(blob) })
+  }
+  function avanza(pct, testo) { $('avanzamento').classList.remove('nascosto'); $('barra').style.width = pct + '%'; $('statoInvio').textContent = testo }
+
+  var inCorso = false
+  var esito = null // dopo il primo invio riuscito: i tentativi successivi mandano solo i file mancanti
+  var inviati = 0
+  var filesInvio = []
+  $('invia').addEventListener('click', function () {
+    if (inCorso) return
+    if (!CFG.url || CFG.attivo === false) { $('erroreGenerale').textContent = 'Il modulo online non è attivo in questo momento: ci scriva su WhatsApp al 353 43 73 365.'; return }
+    if (!controlla()) return
+    inCorso = true
+    var btn = $('invia'); btn.disabled = true; btn.textContent = 'Invio in corso…'
+    if (!esito) filesInvio = [1, 2, 3].filter(function (n) { return foto[n] }).map(function (n) { return foto[n] }).concat(extra)
+    var files = filesInvio
+    var dati = {
+      nome: val('nome'), cognome: val('cognome'), telefono: val('telefono'), email: val('email'),
+      via: val('via'), citta: val('citta'), cap: val('cap'), annoAcquisto: val('annoAcquisto'), pianoStanza: val('pianoStanza'), intestatario: val('intestatario'),
+      prodotti: spunte('prodotti'), prodottoAltro: val('prodottoAltro'), pezzi: val('pezzi'), materiale: val('materiale'),
+      problemi: spunte('problemi'), daQuando: (spunte('daQuando')[0] || ''), descrizione: val('descrizione'), urgente: spunte('urgente')[0] === 'si',
+      contatto: spunte('contatto')[0] || '', disponibilita: val('disponibilita'), privacy: true, origine: origine, sito: val('sito'),
+    }
+    avanza(5, 'Invio dei dati…')
+    var primo = esito ? Promise.resolve(esito) : post({ azione: 'invia', dati: dati, nFile: files.length })
+    primo
+      .then(function (j) {
+        esito = j
+        function prossimo() {
+          if (inviati >= files.length) return Promise.resolve()
+          var f = files[inviati]
+          avanza(10 + Math.round(85 * inviati / files.length), 'Invio ' + (f.video ? 'del video' : 'della foto') + ' ' + (inviati + 1) + ' di ' + files.length + '…')
+          return base64(f.blob).then(function (b64) {
+            var corpo = { azione: 'file', id: esito.id, chiave: esito.chiave, nome: f.nome, tipo: f.blob.type || 'application/octet-stream', dati: b64 }
+            return post(corpo).catch(function () { return post(corpo) })
+          }).then(function () { inviati++; return prossimo() })
+        }
+        return prossimo()
+      })
+      .then(function () { avanza(97, 'Conferma…'); return post({ azione: 'fine', id: esito.id, chiave: esito.chiave }) })
+      .then(function () {
+        avanza(100, 'Fatto')
+        $('modulo').classList.add('nascosto'); $('barraInvio').classList.add('nascosto')
+        $('codice').textContent = esito.id
+        $('notaEmail').textContent = 'Le abbiamo inviato un riepilogo all\'indirizzo ' + dati.email + '.'
+        $('fatto').classList.remove('nascosto')
+        window.scrollTo(0, 0)
+      })
+      .catch(function (e) {
+        inCorso = false; btn.disabled = false; btn.textContent = 'Riprova l\'invio'
+        $('avanzamento').classList.add('nascosto')
+        $('erroreGenerale').textContent = esito
+          ? 'La richiesta ' + esito.id + ' è arrivata, ma alcune foto non sono state inviate (' + e.message + '). Controlli la connessione e tocchi "Riprova l\'invio", oppure ci mandi le foto su WhatsApp indicando il numero ' + esito.id + '.'
+          : 'Invio non riuscito: ' + e.message + '. Controlli la connessione e riprovi.'
+      })
+  })
+})()
+</script>
+</body>
+</html>
