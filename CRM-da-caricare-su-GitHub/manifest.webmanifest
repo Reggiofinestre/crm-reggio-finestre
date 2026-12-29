@@ -1,6 +1,6 @@
 {
   "name": "CRM Reggio Finestre",
-  "short_name": "CRM RF",
+  "short_name": "CRM Reggio Finestre",
   "description": "Gestione clienti e commesse Reggio Finestre",
   "start_url": "./",
   "scope": "./",
@@ -9,7 +9,23 @@
   "theme_color": "#7c3aed",
   "lang": "it",
   "icons": [
-    { "src": "icona-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    {
+      "src": "icona-crm-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icona-crm-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icona-crm-maschera-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

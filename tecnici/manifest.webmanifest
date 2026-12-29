@@ -1,0 +1,31 @@
+{
+  "name": "CRM RF Tecnici",
+  "short_name": "CRM RF Tecnici",
+  "description": "Assistenze, magazzino e montaggi Reggio Finestre",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f4fb",
+  "theme_color": "#c94a05",
+  "lang": "it",
+  "icons": [
+    {
+      "src": "icona-tecnici-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icona-tecnici-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icona-tecnici-maschera-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
